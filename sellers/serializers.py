@@ -1,8 +1,10 @@
+
 from rest_framework import serializers
 from .models import SellerProfile
 
 
 class SellerProfileSerializer(serializers.ModelSerializer):
+
     class Meta:
         model = SellerProfile
         fields = [
@@ -24,3 +26,14 @@ class SellerProfileSerializer(serializers.ModelSerializer):
             "created_at",
             "updated_at",
         ]
+
+    def create(self, validated_data):
+        user = self.context["request"].user
+
+        return SellerProfile.objects.create(
+            user=user,
+            **validated_data
+        )
+
+
+

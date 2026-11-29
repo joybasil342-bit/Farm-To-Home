@@ -1,4 +1,6 @@
 
+from django.db import IntegrityError, transaction
+
 from rest_framework.views import APIView
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
@@ -8,6 +10,54 @@ from rest_framework.exceptions import NotFound
 from accounts.permissions import IsSeller
 from .models import SellerProfile
 from .serializers import SellerProfileSerializer
+
+
+class SellerOnboardingView(APIView):
+
+    permission_classes = [IsAuthenticated, IsSeller]
+
+    def post(self, request):
+
+        # Check whether the seller already has a profile.
+        if SellerProfile.objects.filter(user=request.user).exists():
+            return Response(
+                {"detail": "Seller profile already exists."},
+                status=status.HTTP_409_CONFLICT
+            )
+
+        # Email verification is required before onboarding.
+        if not request.user.email_verified:
+            return Response(
+                {"detail": "Please verify your email before onboarding."},
+                status=status.HTTP_403_FORBIDDEN
+            )
+
+        serializer = SellerProfileSerializer(
+            data=request.data,
+            context={"request": request}
+        )
+
+        if serializer.is_valid():
+            try:
+                with transaction.atomic():
+                    profile = serializer.save()
+
+            except IntegrityError:
+                return Response(
+                    {"detail": "Seller profile already exists."},
+                    status=status.HTTP_409_CONFLICT
+                )
+
+            return Response(
+                SellerProfileSerializer(profile).data,
+                status=status.HTTP_201_CREATED
+            )
+
+        return Response(
+            serializer.errors,
+            status=status.HTTP_400_BAD_REQUEST
+        )
+
 
 
 class SellerProfileView(APIView):
@@ -81,3 +131,7 @@ class SellerProfileView(APIView):
             serializer.errors,
             status=status.HTTP_400_BAD_REQUEST
         )
+
+
+
+
