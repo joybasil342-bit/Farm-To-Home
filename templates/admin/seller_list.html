@@ -1,0 +1,223 @@
+
+{% extends "base/admin_base.html" %}
+{% load static %}
+
+{% block title %}Seller Management | Farm To Home{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/admin/seller_list.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="seller-list-page">
+
+    <!-- PAGE HEADER -->
+
+    <div class="page-header">
+        <div>
+            <h1>Seller Management</h1>
+            <p>View and manage approved sellers on the Farm To Home platform.</p>
+        </div>
+    </div>
+
+
+    <!-- SUMMARY CARDS -->
+
+    <div class="seller-summary-grid">
+
+        <div class="summary-card">
+            <div class="summary-icon total-icon">👥</div>
+            <div>
+                <p>Total Approved Sellers</p>
+                <h2 id="totalSellers">0</h2>
+            </div>
+        </div>
+
+        <div class="summary-card">
+            <div class="summary-icon approved-icon">✓</div>
+            <div>
+                <p>Active Sellers</p>
+                <h2 id="activeSellers">0</h2>
+            </div>
+        </div>
+
+        <div class="summary-card">
+            <div class="summary-icon rejected-icon">✕</div>
+            <div>
+                <p>Inactive Sellers</p>
+                <h2 id="inactiveSellers">0</h2>
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- SELLER TABLE -->
+
+    <div class="seller-content-card">
+
+        <div class="content-heading">
+            <div>
+                <h2>Approved Sellers</h2>
+                <p>View approved seller profiles and manage their account status.</p>
+            </div>
+        </div>
+
+
+        <!-- SEARCH AND FILTER -->
+
+        <div class="seller-toolbar">
+
+            <div class="search-box">
+                <span>⌕</span>
+
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search store, seller, email or phone..."
+                >
+            </div>
+
+
+            <select id="statusFilter">
+                <option value="">All Account Status</option>
+                <option value="true">Active</option>
+                <option value="false">Inactive</option>
+            </select>
+
+
+            <button type="button" id="searchButton" class="btn-filter">
+                Search
+            </button>
+
+
+            <button type="button" id="clearButton" class="btn-clear">
+                Clear
+            </button>
+
+        </div>
+
+
+        <!-- PAGE MESSAGE -->
+
+        <div id="pageMessage" class="page-message" hidden></div>
+
+
+        <!-- TABLE -->
+
+        <div class="table-responsive">
+
+            <table class="seller-table">
+
+                <thead>
+                    <tr>
+                        <th>SELLER / STORE</th>
+                        <th>CONTACT INFORMATION</th>
+                        <th>BUSINESS ADDRESS</th>
+                        <th>ACCOUNT STATUS</th>
+                        <th>APPROVED ON</th>
+                        <th>ACTIONS</th>
+                    </tr>
+                </thead>
+
+
+                <tbody id="sellerTableBody">
+
+                    <tr>
+                        <td colspan="6" class="empty-state">
+                            Loading approved sellers...
+                        </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+
+        <!-- PAGINATION -->
+
+        <div class="pagination-container">
+
+            <p id="paginationInfo">
+                Showing 0 sellers
+            </p>
+
+            <div class="pagination-buttons">
+
+                <button type="button" id="previousButton" disabled>
+                    Previous
+                </button>
+
+                <button type="button" id="nextButton" disabled>
+                    Next
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ======================================
+     SELLER DETAILS MODAL
+====================================== -->
+
+<div class="modal" id="sellerDetailsModal" hidden>
+
+    <div class="modal-content details-modal">
+
+        <div class="modal-header">
+
+            <div>
+                <h2>Seller Details</h2>
+                <p>View seller and business information.</p>
+            </div>
+
+            <button
+                type="button"
+                class="modal-close"
+                id="closeDetailsModal"
+            >
+                &times;
+            </button>
+
+        </div>
+
+
+        <div id="sellerDetails">
+            Loading seller details...
+        </div>
+
+
+        <div class="modal-actions">
+
+            <button
+                type="button"
+                class="btn-secondary"
+                id="closeDetailsButton"
+            >
+                Close
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+
+{% block extra_js %}
+
+<script src="{% static 'js/api.js' %}" defer></script>
+
+<script src="{% static 'js/admin/seller_list.js' %}" defer></script>
+
+{% endblock %}

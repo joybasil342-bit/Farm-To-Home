@@ -1,0 +1,121 @@
+
+
+{% load static %}
+
+
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'css/accounts/register.css' %}">
+{% endblock %}
+
+{% block content %}
+<main class="auth-container">
+    <section class="auth-card">
+
+        <h1>{{ page_title }}</h1>
+
+        <p class="auth-description">
+            {% if registration_role == "CUSTOMER" %}
+                Create your customer account to start shopping.
+            {% else %}
+                Create your seller account to start selling.
+            {% endif %}
+        </p>
+
+        <form id="register-form">
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="first-name">First name</label>
+                    <input
+                        type="text"
+                        id="first-name"
+                        name="first_name"
+                        autocomplete="given-name"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="last-name">Last name</label>
+                    <input
+                        type="text"
+                        id="last-name"
+                        name="last_name"
+                        autocomplete="family-name"
+                        required
+                    >
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email address</label>
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    autocomplete="email"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="phone-number">Phone number</label>
+                <input
+                    type="tel"
+                    id="phone-number"
+                    name="phone_number"
+                    autocomplete="tel"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    autocomplete="new-password"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="confirm-password">Confirm password</label>
+                <input
+                    type="password"
+                    id="confirm-password"
+                    name="confirm_password"
+                    autocomplete="new-password"
+                    required
+                >
+            </div>
+
+            <p id="register-message" class="form-message"
+               role="status" aria-live="polite"></p>
+
+            <button type="submit" id="register-button">
+                Create Account
+            </button>
+
+        </form>
+
+        <p class="auth-footer">
+            Already have an account?
+            <a href="#">Login</a>
+        </p>
+
+    </section>
+</main>
+{% endblock %}
+
+{% block javascript %}
+<script>
+    window.REGISTER_CONFIG = {
+        role: "{{ registration_role|escapejs }}"
+    };
+</script>
+
+<script src="{% static 'js/accounts/register.js' %}" defer></script>
+{% endblock %}

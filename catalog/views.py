@@ -21,13 +21,15 @@ from .serializers import (
     SellerProductSerializer,
     SellerProductImageSerializer,
     PublicSellerProductSerializer,
+    PublicProductSummarySerializer,
+    PublicProductDetailSerializer
 )
 
 from accounts.permissions import IsVerifiedSeller
 from rest_framework.pagination import PageNumberPagination
 
 from django.db import connection, reset_queries
-
+from django.db.models import Count, Min, Q, Prefetch
 
 
 
@@ -55,20 +57,78 @@ class CategoryListView(APIView):
 
 
 
+
 class ProductListView(APIView):
 
     permission_classes = [AllowAny]
 
     def get(self, request):
 
+        # Step 1: Define which seller listings are eligible
+        eligible_listings = Q(
+            seller_listings__listing_status="APPROVED",
+            seller_listings__is_available=True,
+            seller_listings__available_quantity__gt=0,
+            seller_listings__seller__is_active=True,
+            seller_listings__seller__verification_status="APPROVED",
+        )
+
+        # Step 2: Get eligible seller listings for image retrieval
+        eligible_listing_queryset = SellerProduct.objects.filter(
+            listing_status="APPROVED",
+            is_available=True,
+            available_quantity__gt=0,
+            seller__is_active=True,
+            seller__verification_status="APPROVED",
+        ).select_related(
+            "seller"
+        ).prefetch_related(
+            Prefetch(
+                "images",
+                queryset=SellerProductImage.objects.order_by(
+                    "-is_primary",
+                    "-created_at"
+                )
+            )
+        ).order_by("selling_price", "id")
+
+        # Step 3: Get active products and calculate seller information
         products = Product.objects.filter(
             is_active=True,
             category__is_active=True
+        ).annotate(
+            seller_count=Count(
+                "seller_listings",
+                filter=eligible_listings,
+                distinct=True
+            ),
+            starting_price=Min(
+                "seller_listings__selling_price",
+                filter=eligible_listings
+            )
+        ).filter(
+            seller_count__gt=0
         ).select_related(
             "category"
+        ).prefetch_related(
+            Prefetch(
+                "seller_listings",
+                queryset=eligible_listing_queryset,
+                to_attr="homepage_listings"
+            )
         ).order_by("name")
 
-        serializer = ProductSerializer(
+        # Step 4: Apply product search if provided
+        search_term = request.query_params.get("search", "").strip()
+
+        if search_term:
+            products = products.filter(
+                Q(name__icontains=search_term) |
+                Q(category__name__icontains=search_term)
+            )
+
+        # Step 5: Serialize the products
+        serializer = PublicProductSummarySerializer(
             products,
             many=True,
             context={"request": request}
@@ -78,6 +138,88 @@ class ProductListView(APIView):
             serializer.data,
             status=status.HTTP_200_OK
         )
+
+
+
+
+
+class ProductDetailView(APIView):
+
+    permission_classes = [AllowAny]
+
+    def get(self, request, product_id):
+
+        # Step 1: Define the eligibility conditions for seller offers.
+        eligible_listings = Q(
+            seller_listings__listing_status="APPROVED",
+            seller_listings__is_available=True,
+            seller_listings__available_quantity__gt=0,
+            seller_listings__seller__is_active=True,
+            seller_listings__seller__verification_status="APPROVED",
+        )
+
+        # Step 2: Prepare the eligible seller listings.
+        seller_offers_queryset = SellerProduct.objects.filter(
+            listing_status="APPROVED",
+            is_available=True,
+            available_quantity__gt=0,
+            seller__is_active=True,
+            seller__verification_status="APPROVED",
+        ).select_related(
+            "seller",
+            "product",
+            "product__category",
+        ).prefetch_related(
+            Prefetch(
+                "images",
+                queryset=SellerProductImage.objects.order_by(
+                    "-is_primary",
+                    "-created_at"
+                )
+            )
+        ).order_by("selling_price", "id")
+
+        # Step 3: Retrieve the requested active product.
+        product = Product.objects.filter(
+            id=product_id,
+            is_active=True,
+            category__is_active=True,
+        ).annotate(
+            seller_count=Count(
+                "seller_listings",
+                filter=eligible_listings,
+                distinct=True,
+            ),
+            starting_price=Min(
+                "seller_listings__selling_price",
+                filter=eligible_listings,
+            ),
+        ).select_related(
+            "category"
+        ).prefetch_related(
+            Prefetch(
+                "seller_listings",
+                queryset=seller_offers_queryset,
+                to_attr="eligible_seller_offers",
+            )
+        ).first()
+
+        # Step 4: Handle a product that does not exist or is inactive.
+        if product is None:
+            raise NotFound("Product not found.")
+
+        # Step 5: Serialize product details and seller offers.
+        serializer = PublicProductDetailSerializer(
+            product,
+            context={"request": request},
+        )
+
+        return Response(
+            serializer.data,
+            status=status.HTTP_200_OK,
+        )
+
+
 
 
 

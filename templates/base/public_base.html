@@ -1,0 +1,145 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>
+        {% block title %}
+            Farm To Home
+        {% endblock %}
+    </title>
+
+
+    <!-- Tailwind CSS -->
+
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+
+    <!-- Tailwind Configuration -->
+
+    <script>
+
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        "light-primary": "#006935",
+                        "light-primary-container": "#24834A",
+                        "light-on-primary": "#FFFFFF",
+                        "light-secondary-container": "#C6ECCB",
+                        "light-on-secondary-container": "#4A6C52",
+                        "light-background": "#F5F8F2",
+                        "light-on-background": "#181D18",
+                        "light-surface-container-lowest": "#FFFFFF",
+                        "light-surface-container-low": "#F0F5ED",
+                        "light-on-surface": "#181D18",
+                        "light-on-surface-variant": "#3F4940",
+                        "light-outline": "#6F7A6F",
+                        "light-outline-variant": "#BECABD",
+                    },
+
+                    borderRadius: {
+                        "sm": "6px",
+                        "DEFAULT": "10px",
+                        "md": "12px",
+                        "lg": "16px",
+                        "xl": "24px",
+                    },
+
+                    spacing: {
+                        "gutter-xs": "4px",
+                        "gutter-sm": "8px",
+                        "gutter-md": "16px",
+                        "gutter-lg": "24px",
+                        "gutter-xl": "32px",
+                    },
+
+                    fontFamily: {
+                        "headline": ["Alata", "sans-serif"],
+                        "body": ["Instrument Sans", "sans-serif"],
+                    },
+
+                    fontSize: {
+                        "display-lg": ["48px", { lineHeight: "56px" }],
+                        "display-lg-mobile": ["32px", { lineHeight: "38px" }],
+                        "headline-lg": ["32px", { lineHeight: "40px" }],
+                        "headline-md": ["24px", { lineHeight: "32px" }],
+                        "title-lg": ["20px", { lineHeight: "28px" }],
+                        "title-md": ["16px", { lineHeight: "24px" }],
+                        "body-lg": ["16px", { lineHeight: "24px" }],
+                        "body-md": ["14px", { lineHeight: "20px" }],
+                        "body-sm": ["12px", { lineHeight: "16px" }],
+                        "label-lg": ["14px", { lineHeight: "20px" }],
+                        "label-md": ["12px", { lineHeight: "16px" }],
+                    }
+                }
+            }
+        };
+
+    </script>
+
+
+    <!-- Google Fonts -->
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Alata&family=Instrument+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+
+    <!-- Material Icons -->
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700&display=block"
+        rel="stylesheet"
+    >
+
+
+    <!-- Page-specific CSS -->
+
+    {% block css %}
+
+    {% endblock %}
+
+</head>
+
+
+<body class="bg-light-background text-light-on-background font-body antialiased overflow-x-hidden">
+
+    <div class="min-h-screen w-full flex flex-col">
+
+        <!-- Public Navigation -->
+
+        {% include "includes/public/nav.html" %}
+
+
+        <!-- Page Content -->
+
+        {% block content %}
+
+        {% endblock %}
+
+
+        <!-- Public Footer -->
+
+        {% include "includes/public/footer.html" %}
+
+    </div>
+
+
+    <!-- Page-specific JavaScript -->
+
+    {% block javascript %}
+
+    {% endblock %}
+
+
+</body>
+
+</html>

@@ -6,6 +6,7 @@ from customers.models import CustomerProfile
 from django.db import transaction
 
 
+
 class RegistrationSerializer(serializers.ModelSerializer):
 
     password = serializers.CharField(
@@ -26,6 +27,8 @@ class RegistrationSerializer(serializers.ModelSerializer):
             "email",
             "password",
             "role",
+            "first_name",
+            "last_name",
         ]
 
     @transaction.atomic
@@ -37,6 +40,7 @@ class RegistrationSerializer(serializers.ModelSerializer):
             CustomerProfile.objects.create(user=user)
 
         return user
+
 
 
 

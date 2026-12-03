@@ -46,21 +46,21 @@ class Category(models.Model):
     )
 
     
-def save(self, *args, **kwargs):
-    if not self.slug or (
-        self.pk and Category.objects.filter(pk=self.pk).exclude(name=self.name).exists()
-    ):
-        base_slug = slugify(self.name)
-        slug = base_slug
-        counter = 2
+    def save(self, *args, **kwargs):
+        if not self.slug or (
+            self.pk and Category.objects.filter(pk=self.pk).exclude(name=self.name).exists()
+        ):
+            base_slug = slugify(self.name)
+            slug = base_slug
+            counter = 2
 
-        while Category.objects.filter(slug=slug).exclude(pk=self.pk).exists():
-            slug = f"{base_slug}-{counter}"
-            counter += 1
+            while Category.objects.filter(slug=slug).exclude(pk=self.pk).exists():
+                slug = f"{base_slug}-{counter}"
+                counter += 1
 
-        self.slug = slug
+            self.slug = slug
 
-    super().save(*args, **kwargs)
+        super().save(*args, **kwargs)
 
     def __str__(self):
         return self.name
@@ -111,22 +111,22 @@ class Product(models.Model):
         auto_now=True
     )
 
-    
-def save(self, *args, **kwargs):
-    if not self.slug or (
-        self.pk and Product.objects.filter(pk=self.pk).exclude(name=self.name).exists()
-    ):
-        base_slug = slugify(self.name)
-        slug = base_slug
-        counter = 2
+        
+    def save(self, *args, **kwargs):
+        if not self.slug or (
+            self.pk and Product.objects.filter(pk=self.pk).exclude(name=self.name).exists()
+        ):
+            base_slug = slugify(self.name)
+            slug = base_slug
+            counter = 2
 
-        while Product.objects.filter(slug=slug).exclude(pk=self.pk).exists():
-            slug = f"{base_slug}-{counter}"
-            counter += 1
+            while Product.objects.filter(slug=slug).exclude(pk=self.pk).exists():
+                slug = f"{base_slug}-{counter}"
+                counter += 1
 
-        self.slug = slug
+            self.slug = slug
 
-    super().save(*args, **kwargs)
+        super().save(*args, **kwargs)
 
     def __str__(self):
         return self.name

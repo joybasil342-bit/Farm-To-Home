@@ -27,6 +27,8 @@ urlpatterns = [
     path("api/sellers/", include("sellers.urls")),
     path("api/admin/", include("admin_panel.urls")),
     path("api/catalog/", include("catalog.urls")),
+
+    path("", include("pages.urls")),
 ]
 
 

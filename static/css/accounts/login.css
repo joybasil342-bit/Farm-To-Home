@@ -1,0 +1,131 @@
+
+.auth-container {
+    min-height: 75vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 440px;
+    padding: 35px;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+}
+
+.login-icon {
+    text-align: center;
+    font-size: 38px;
+    margin-bottom: 12px;
+}
+
+.auth-card h1 {
+    text-align: center;
+    font-size: 28px;
+    color: #173b2b;
+    margin-bottom: 8px;
+}
+
+.auth-description {
+    text-align: center;
+    color: #6b7280;
+    margin-bottom: 28px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #374151;
+}
+
+.password-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.password-label label {
+    margin-bottom: 0;
+}
+
+.password-label a,
+.auth-footer a,
+.seller-register a {
+    color: #087443;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 15px;
+    box-sizing: border-box;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: #087443;
+    box-shadow: 0 0 0 2px rgba(8, 116, 67, 0.12);
+}
+
+#login-button {
+    width: 100%;
+    padding: 13px;
+    border: none;
+    border-radius: 8px;
+    background: #087443;
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+#login-button:hover {
+    background: #065c35;
+}
+
+#login-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.form-message {
+    margin: 12px 0;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.form-message.error {
+    color: #dc2626;
+}
+
+.form-message.success {
+    color: #15803d;
+}
+
+.auth-footer,
+.seller-register {
+    text-align: center;
+    margin-top: 22px;
+    color: #6b7280;
+}
+
+@media (max-width: 500px) {
+    .auth-card {
+        padding: 24px;
+    }
+}

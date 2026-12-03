@@ -1,0 +1,193 @@
+
+{% extends "base/admin_base.html" %}
+{% load static %}
+
+{% block title %}Seller Product Listings | Farm To Home{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/admin/seller_listings.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="seller-listings-page">
+
+    <!-- PAGE HEADER -->
+    <header class="page-header">
+        <div>
+            <h1>Seller Product Listings</h1>
+            <p>Review and manage products submitted by sellers.</p>
+        </div>
+    </header>
+
+    <!-- SUMMARY CARDS -->
+    <section class="summary-grid">
+
+        <div class="summary-card">
+            <p>Total Listings</p>
+            <h2 id="totalListings">—</h2>
+        </div>
+
+        <div class="summary-card">
+            <p>Pending Listings</p>
+            <h2 id="pendingListings">—</h2>
+        </div>
+
+        <div class="summary-card">
+            <p>Approved Listings</p>
+            <h2 id="approvedListings">—</h2>
+        </div>
+
+        <div class="summary-card">
+            <p>Rejected Listings</p>
+            <h2 id="rejectedListings">—</h2>
+        </div>
+
+    </section>
+
+    <!-- LISTINGS PANEL -->
+    <section class="content-panel">
+
+        <div class="panel-header">
+            <div>
+                <h2>All Seller Listings</h2>
+                <p>Review seller-submitted product listings.</p>
+            </div>
+        </div>
+
+        <!-- SEARCH AND FILTERS -->
+        <div class="filters">
+
+            <input
+                type="search"
+                id="searchInput"
+                placeholder="Search by product or category..."
+            >
+
+
+
+            <button type="button" id="searchButton">
+                Search
+            </button>
+
+            <button
+                type="button"
+                id="clearButton"
+                class="clear-button"
+            >
+                Clear
+            </button>
+
+        </div>
+
+        <!-- API MESSAGE -->
+        <p
+            id="pageMessage"
+            class="page-message"
+            role="status"
+            aria-live="polite"
+        ></p>
+
+        <!-- LISTINGS TABLE -->
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Listing ID</th>
+                        <th>Product</th>
+                        <th>Category</th>
+                        <th>Selling Price</th>
+                        <th>Quantity</th>
+                        <th>Status</th>
+                        <th>Created Date</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody id="listingTableBody">
+                    <tr>
+                        <td colspan="8" class="table-message">
+                            Loading listings...
+                        </td>
+                    </tr>
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <!-- PAGINATION -->
+        <div class="pagination">
+
+            <p id="paginationInfo">Loading...</p>
+
+            <div>
+                <button
+                    type="button"
+                    id="previousButton"
+                    disabled
+                >
+                    Previous
+                </button>
+
+                <button
+                    type="button"
+                    id="nextButton"
+                    disabled
+                >
+                    Next
+                </button>
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
+
+
+<!-- LISTING DETAILS MODAL -->
+<div class="modal" id="listingModal" aria-hidden="true">
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+
+            <h2>Listing Details</h2>
+
+            <button
+                type="button"
+                id="closeModal"
+                aria-label="Close"
+            >
+                &times;
+            </button>
+
+        </div>
+
+        <div id="listingDetails" class="listing-details">
+            Loading listing details...
+        </div>
+
+        <div class="modal-actions" id="modalActions">
+        </div>
+
+    </div>
+
+</div>
+
+
+
+
+{% endblock %}
+
+
+<!-- JAVASCRIPT -->
+{% block extra_js %}
+
+<script src="{% static 'js/api.js' %}" defer></script>
+<script src="{% static 'js/admin/seller_listings.js' %}" defer></script>
+
+{% endblock %}

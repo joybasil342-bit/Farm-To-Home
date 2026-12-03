@@ -5,9 +5,19 @@ from .models import SellerProfile
 
 class SellerProfileSerializer(serializers.ModelSerializer):
 
+    # Details from the associated User model
+    user_id = serializers.IntegerField(source="user.id", read_only=True)
+    first_name = serializers.CharField(source="user.first_name", read_only=True)
+    last_name = serializers.CharField(source="user.last_name", read_only=True)
+    email = serializers.EmailField(source="user.email", read_only=True)
+
     class Meta:
         model = SellerProfile
         fields = [
+            "user_id",
+            "first_name",
+            "last_name",
+            "email",
             "store_name",
             "store_description",
             "contact_person",
@@ -21,6 +31,10 @@ class SellerProfileSerializer(serializers.ModelSerializer):
         ]
 
         read_only_fields = [
+            "user_id",
+            "first_name",
+            "last_name",
+            "email",
             "verification_status",
             "is_active",
             "created_at",
@@ -36,4 +50,13 @@ class SellerProfileSerializer(serializers.ModelSerializer):
         )
 
 
+class PublicSellerSerializer(serializers.ModelSerializer):
 
+    class Meta:
+        model = SellerProfile
+        fields = [
+            "id",
+            "store_name",
+            "store_description",
+            "business_address",
+        ]

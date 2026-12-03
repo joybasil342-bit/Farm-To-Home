@@ -1,0 +1,64 @@
+
+{% load static %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'css/accounts/verify_reset_otp.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="verify-reset-section">
+
+    <div class="verify-reset-card">
+
+        <div class="verify-reset-icon">
+            <span>✉️</span>
+        </div>
+
+        <h1>Verify Your Email</h1>
+
+        <p class="verify-reset-description">
+            We've sent a password reset OTP to your email address.
+            Enter the six-digit OTP below to continue.
+        </p>
+
+        <form id="verifyResetOTPForm">
+
+            <div class="form-group">
+                <label for="otp">Enter OTP</label>
+
+                <input
+                    type="text"
+                    id="otp"
+                    name="otp"
+                    placeholder="Enter 6-digit OTP"
+                    maxlength="6"
+                    inputmode="numeric"
+                    autocomplete="one-time-code"
+                    required
+                >
+            </div>
+
+            <div id="message" class="message"></div>
+
+            <button type="submit" id="verifyBtn">
+                Verify OTP
+            </button>
+
+        </form>
+
+        <div class="back-to-login">
+            <a href="{% url 'pages:forgot_password' %}">
+                ← Back to Forgot Password
+            </a>
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
+
+{% block javascript %}
+<script src="{% static 'js/accounts/verify_reset_otp.js' %}"></script>
+{% endblock %}

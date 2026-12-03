@@ -1,0 +1,384 @@
+
+/* =========================================
+   FARM TO HOME — CUSTOMER HOMEPAGE
+   ========================================= */
+
+
+/* ---------- GLOBAL STYLES ---------- */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: "Instrument Sans", sans-serif;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+
+/* ---------- MATERIAL ICONS ---------- */
+
+.material-symbols-outlined {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    line-height: 1 !important;
+    overflow: hidden;
+    white-space: nowrap;
+    direction: ltr;
+    vertical-align: middle;
+}
+
+
+/* ---------- NAVIGATION ICON BUTTONS ---------- */
+
+.header-icon {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 40px;
+    height: 40px;
+
+    border-radius: 50%;
+    border: 1px solid #BECABD;
+
+    background-color: #F0F5ED;
+    color: #181D18;
+
+    transition: all 150ms ease;
+}
+
+.header-icon:hover {
+    border-color: #006935;
+    color: #006935;
+    background-color: #FFFFFF;
+}
+
+
+/* ---------- CATEGORY CARDS ---------- */
+
+.category-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+
+    min-width: 0;
+    padding: 12px;
+
+    background-color: #FFFFFF;
+
+    border: 1px solid rgba(190, 202, 189, 0.6);
+    border-radius: 12px;
+
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.04);
+
+    transition:
+        border-color 150ms ease,
+        box-shadow 150ms ease,
+        transform 150ms ease;
+}
+
+.category-card img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+
+    object-fit: cover;
+
+    border-radius: 8px;
+}
+
+.category-card h3 {
+    margin: 0;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    text-align: center;
+    color: #181D18;
+}
+
+.category-card:hover {
+    border-color: #006935;
+    box-shadow: 0 5px 14px rgba(0, 0, 0, 0.08);
+    transform: translateY(-2px);
+}
+
+
+/* ---------- PRODUCT CARDS ---------- */
+
+.product-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 14px;
+
+    padding: 16px;
+
+    background-color: #FFFFFF;
+
+    border: 1px solid rgba(190, 202, 189, 0.6);
+    border-radius: 12px;
+
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.04);
+
+    transition:
+        box-shadow 150ms ease,
+        transform 150ms ease;
+}
+
+.product-card:hover {
+    box-shadow: 0 5px 14px rgba(0, 0, 0, 0.08);
+    transform: translateY(-2px);
+}
+
+.product-card img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+
+    object-fit: cover;
+
+    border-radius: 8px;
+}
+
+.product-card h3 {
+    margin: 0;
+
+    font-size: 20px;
+    font-weight: 600;
+
+    color: #181D18;
+}
+
+.product-card p {
+    margin: 0;
+
+    font-size: 14px;
+    color: #3F4940;
+}
+
+.product-card strong {
+    color: #006935;
+    font-weight: 600;
+}
+
+.product-button {
+    display: block;
+    width: 100%;
+
+    padding: 10px 16px;
+
+    text-align: center;
+
+    background-color: #006935;
+    color: #FFFFFF;
+
+    border-radius: 999px;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    transition: background-color 150ms ease;
+}
+
+.product-button:hover {
+    background-color: #24834A;
+}
+
+
+/* ---------- SELLER CARDS ---------- */
+
+.seller-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 20px;
+
+    padding: 24px;
+
+    background-color: #FFFFFF;
+
+    border: 1px solid rgba(190, 202, 189, 0.6);
+    border-radius: 12px;
+
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.04);
+}
+
+.seller-card h3 {
+    margin: 0 0 8px;
+
+    font-size: 20px;
+    font-weight: 600;
+    color: #181D18;
+}
+
+.seller-card p {
+    margin: 0 0 12px;
+
+    font-size: 14px;
+    line-height: 1.6;
+
+    color: #3F4940;
+}
+
+.seller-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    padding: 10px 16px;
+
+    border: 1px solid #BECABD;
+    border-radius: 999px;
+
+    color: #006935;
+    font-weight: 600;
+
+    transition: background-color 150ms ease;
+}
+
+.seller-button:hover {
+    background-color: #F0F5ED;
+}
+
+
+/* ---------- BENEFIT CARDS ---------- */
+
+.benefit-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    padding: 24px;
+
+    background-color: #FFFFFF;
+
+    border: 1px solid rgba(190, 202, 189, 0.6);
+    border-radius: 12px;
+}
+
+.benefit-card > .material-symbols-outlined {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 40px;
+    height: 40px;
+
+    border-radius: 50%;
+
+    background-color: #C6ECCB;
+    color: #4A6C52;
+
+    font-size: 22px;
+}
+
+.benefit-card h3 {
+    margin: 0;
+
+    font-size: 20px;
+    font-weight: 600;
+    color: #181D18;
+}
+
+.benefit-card p {
+    margin: 0;
+
+    font-size: 14px;
+    line-height: 1.6;
+
+    color: #3F4940;
+}
+
+
+/* ---------- TESTIMONIAL CARDS ---------- */
+
+.testimonial-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 20px;
+
+    padding: 24px;
+
+    background-color: #FFFFFF;
+
+    border: 1px solid rgba(190, 202, 189, 0.6);
+    border-radius: 12px;
+
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.04);
+}
+
+.testimonial-card p {
+    margin: 0;
+
+    font-size: 14px;
+    line-height: 1.7;
+
+    color: #3F4940;
+}
+
+.testimonial-card h3 {
+    margin: 0 0 4px;
+
+    font-size: 16px;
+    font-weight: 600;
+
+    color: #181D18;
+}
+
+.testimonial-card span {
+    font-size: 12px;
+    color: #6F7A6F;
+}
+
+
+/* ---------- RESPONSIVE DESIGN ---------- */
+
+@media (max-width: 640px) {
+
+    .category-card {
+        padding: 10px;
+    }
+
+    .category-card h3 {
+        font-size: 13px;
+    }
+
+    .product-card {
+        padding: 12px;
+    }
+
+    .product-card h3 {
+        font-size: 17px;
+    }
+
+    .seller-card,
+    .benefit-card,
+    .testimonial-card {
+        padding: 18px;
+    }
+
+}

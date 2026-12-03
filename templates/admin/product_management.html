@@ -1,0 +1,352 @@
+
+{% extends "base/admin_base.html" %}
+{% load static %}
+
+{% block title %}Product Management | Farm To Home{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/admin/product_management.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="product-management-page">
+
+    <!-- PAGE HEADER -->
+    <div class="page-header">
+        <div>
+            <h1>Product Management</h1>
+            <p>Manage the products available in your marketplace catalogue.</p>
+        </div>
+
+        <button type="button" class="btn-primary" id="addProductButton">
+            <span>+</span> Add Product
+        </button>
+    </div>
+
+
+    <!-- SUMMARY CARDS -->
+    <div class="product-summary-grid">
+
+        <div class="summary-card">
+            <div class="summary-icon total-icon">📦</div>
+            <div>
+                <p>Total Products</p>
+                <h2 id="totalProducts">0</h2>
+            </div>
+        </div>
+
+        <div class="summary-card">
+            <div class="summary-icon active-icon">✓</div>
+            <div>
+                <p>Active Products</p>
+                <h2 id="activeProducts">0</h2>
+            </div>
+        </div>
+
+        <div class="summary-card">
+            <div class="summary-icon inactive-icon">⊘</div>
+            <div>
+                <p>Inactive Products</p>
+                <h2 id="inactiveProducts">0</h2>
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- PRODUCT TABLE SECTION -->
+    <div class="product-content-card">
+
+        <div class="content-heading">
+            <div>
+                <h2>Product Catalogue</h2>
+                <p>View and manage all marketplace products.</p>
+            </div>
+        </div>
+
+
+        <!-- SEARCH AND FILTER -->
+        <div class="product-toolbar">
+
+            <div class="search-box">
+                <span>⌕</span>
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search by product name..."
+                >
+            </div>
+
+            <select id="categoryFilter">
+                <option value="">All Categories</option>
+            </select>
+
+            <select id="statusFilter">
+                <option value="">All Status</option>
+                <option value="true">Active</option>
+                <option value="false">Inactive</option>
+            </select>
+
+            <button type="button" id="searchButton" class="btn-filter">
+                Search
+            </button>
+
+            <button type="button" id="clearButton" class="btn-clear">
+                Clear
+            </button>
+
+        </div>
+
+
+        <!-- API MESSAGE -->
+        <div id="pageMessage" class="page-message" hidden></div>
+
+
+        <!-- PRODUCT TABLE -->
+        <div class="table-responsive">
+
+            <table class="product-table">
+
+                <thead>
+                    <tr>
+                        <th>PRODUCT</th>
+                        <th>CATEGORY</th>
+                        <th>BASE UNIT</th>
+                        <th>SELLER LISTINGS</th>
+                        <th>STATUS</th>
+                        <th>CREATED</th>
+                        <th>ACTIONS</th>
+                    </tr>
+                </thead>
+
+                <tbody id="productTableBody">
+
+                    <tr>
+                        <td colspan="7" class="empty-state">
+                            Loading products...
+                        </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+
+        <!-- PAGINATION -->
+        <div class="pagination-container">
+
+            <p id="paginationInfo">
+                Showing 0 products
+            </p>
+
+            <div class="pagination-buttons">
+
+                <button type="button" id="previousButton" disabled>
+                    Previous
+                </button>
+
+                <button type="button" id="nextButton" disabled>
+                    Next
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ================================= -->
+<!-- ADD / EDIT PRODUCT MODAL -->
+<!-- ================================= -->
+
+<div class="modal" id="productModal" hidden>
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+            <div>
+                <h2 id="productModalTitle">Add Product</h2>
+                <p>Create or update a marketplace product.</p>
+            </div>
+
+            <button type="button" class="modal-close" id="closeProductModal">
+                &times;
+            </button>
+        </div>
+
+
+        <form id="productForm">
+
+            <div id="formMessage" class="form-message" hidden></div>
+
+            <div class="form-group">
+                <label for="productName">Product Name *</label>
+
+                <input
+                    type="text"
+                    id="productName"
+                    name="name"
+                    maxlength="150"
+                    placeholder="Enter product name"
+                    required
+                >
+            </div>
+
+
+            <div class="form-group">
+                <label for="productCategory">Category *</label>
+
+                <select id="productCategory" name="category" required>
+                    <option value="">Select Category</option>
+                </select>
+
+                <small>Only active categories can be selected.</small>
+            </div>
+
+
+            <div class="form-group">
+                <label for="productDescription">Description</label>
+
+                <textarea
+                    id="productDescription"
+                    name="description"
+                    rows="4"
+                    placeholder="Enter product description"
+                ></textarea>
+            </div>
+
+
+            <div class="form-group">
+                <label for="productBaseUnit">Base Unit *</label>
+
+                <select id="productBaseUnit" name="base_unit" required>
+                    <option value="">Select Base Unit</option>
+                    <option value="KG">Kilogram (KG)</option>
+                    <option value="GRAM">Gram (GRAM)</option>
+                    <option value="PIECE">Piece</option>
+                </select>
+            </div>
+
+
+            <div class="form-group">
+                <label for="productStatus">Product Status</label>
+
+                <select id="productStatus" name="is_active">
+                    <option value="true">Active</option>
+                    <option value="false">Inactive</option>
+                </select>
+            </div>
+
+
+            <div class="modal-actions">
+
+                <button
+                    type="button"
+                    class="btn-secondary"
+                    id="cancelProductButton"
+                >
+                    Cancel
+                </button>
+
+                <button
+                    type="submit"
+                    class="btn-primary"
+                    id="saveProductButton"
+                >
+                    Save Product
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- ================================= -->
+<!-- PRODUCT DETAILS MODAL -->
+<!-- ================================= -->
+
+<div class="modal" id="productDetailsModal" hidden>
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+            <div>
+                <h2>Product Details</h2>
+                <p>View marketplace catalogue information.</p>
+            </div>
+
+            <button type="button" class="modal-close" id="closeDetailsModal">
+                &times;
+            </button>
+        </div>
+
+        <div id="productDetails" class="product-details">
+            Loading product details...
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ================================= -->
+<!-- DEACTIVATE CONFIRMATION MODAL -->
+<!-- ================================= -->
+
+<div class="modal" id="deactivateModal" hidden>
+
+    <div class="modal-content confirmation-modal">
+
+        <div class="confirmation-icon">!</div>
+
+        <h2>Deactivate Product?</h2>
+
+        <p>
+            This product will no longer appear in the public product catalogue.
+            Existing seller listings and order records will be preserved.
+        </p>
+
+        <div class="modal-actions">
+
+            <button
+                type="button"
+                class="btn-secondary"
+                id="cancelDeactivateButton"
+            >
+                Cancel
+            </button>
+
+            <button
+                type="button"
+                class="btn-danger"
+                id="confirmDeactivateButton"
+            >
+                Deactivate
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+
+{% block extra_js %}
+
+<script src="{% static 'js/api.js' %}" defer></script>
+
+<script src="{% static 'js/admin/product_management.js' %}" defer></script>
+
+{% endblock %}

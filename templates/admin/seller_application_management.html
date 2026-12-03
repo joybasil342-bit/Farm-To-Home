@@ -1,0 +1,296 @@
+
+{% extends "base/admin_base.html" %}
+{% load static %}
+
+{% block title %}Seller Application Management | Farm To Home{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/admin/seller_application_management.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="seller-applications-page">
+
+    <!-- PAGE HEADER -->
+
+    <div class="page-header">
+        <div>
+            <h1>Seller Application Management</h1>
+            <p>Review and manage seller registration applications.</p>
+        </div>
+    </div>
+
+
+    <!-- SUMMARY CARDS -->
+
+    <div class="application-summary-grid">
+
+        <div class="summary-card">
+            <div class="summary-icon total-icon">👥</div>
+            <div>
+                <p>Total Applications</p>
+                <h2 id="totalApplications">0</h2>
+            </div>
+        </div>
+
+        <div class="summary-card">
+            <div class="summary-icon pending-icon">◷</div>
+            <div>
+                <p>Pending Review</p>
+                <h2 id="pendingApplications">0</h2>
+            </div>
+        </div>
+
+        <div class="summary-card">
+            <div class="summary-icon approved-icon">✓</div>
+            <div>
+                <p>Approved</p>
+                <h2 id="approvedApplications">0</h2>
+            </div>
+        </div>
+
+        <div class="summary-card">
+            <div class="summary-icon rejected-icon">✕</div>
+            <div>
+                <p>Rejected</p>
+                <h2 id="rejectedApplications">0</h2>
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- APPLICATION TABLE -->
+
+    <div class="application-content-card">
+
+        <div class="content-heading">
+            <div>
+                <h2>Seller Applications</h2>
+                <p>Inspect seller information and review pending registration applications.</p>
+            </div>
+        </div>
+
+
+        <!-- SEARCH AND FILTER -->
+
+        <div class="application-toolbar">
+
+            <div class="search-box">
+                <span>⌕</span>
+
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search store, applicant, email or phone..."
+                >
+            </div>
+
+
+            <select id="statusFilter">
+                <option value="">All Verification Status</option>
+                <option value="PENDING">Pending</option>
+                <option value="APPROVED">Approved</option>
+                <option value="REJECTED">Rejected</option>
+            </select>
+
+
+            <button type="button" id="searchButton" class="btn-filter">
+                Search
+            </button>
+
+
+            <button type="button" id="clearButton" class="btn-clear">
+                Clear
+            </button>
+
+        </div>
+
+
+        <!-- PAGE MESSAGE -->
+
+        <div id="pageMessage" class="page-message" hidden></div>
+
+
+        <!-- TABLE -->
+
+        <div class="table-responsive">
+
+            <table class="application-table">
+
+                <thead>
+                    <tr>
+                        <th>APPLICANT / STORE</th>
+                        <th>CONTACT INFORMATION</th>
+                        <th>VERIFICATION STATUS</th>
+                        <th>ACCOUNT STATUS</th>
+                        <th>APPLIED ON</th>
+                        <th>ACTIONS</th>
+                    </tr>
+                </thead>
+
+
+                <tbody id="applicationTableBody">
+
+                    <tr>
+                        <td colspan="6" class="empty-state">
+                            Loading seller applications...
+                        </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+
+        <!-- PAGINATION -->
+
+        <div class="pagination-container">
+
+            <p id="paginationInfo">
+                Showing 0 applications
+            </p>
+
+            <div class="pagination-buttons">
+
+                <button type="button" id="previousButton" disabled>
+                    Previous
+                </button>
+
+                <button type="button" id="nextButton" disabled>
+                    Next
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ======================================
+     SELLER APPLICATION DETAILS MODAL
+====================================== -->
+
+<div class="modal" id="applicationDetailsModal" hidden>
+
+    <div class="modal-content details-modal">
+
+        <div class="modal-header">
+
+            <div>
+                <h2>Seller Application Details</h2>
+                <p>Review applicant and business information.</p>
+            </div>
+
+            <button
+                type="button"
+                class="modal-close"
+                id="closeDetailsModal"
+            >
+                &times;
+            </button>
+
+        </div>
+
+
+        <div id="applicationDetails">
+
+            Loading application details...
+
+        </div>
+
+
+        <div class="modal-actions" id="detailsActions">
+
+            <button
+                type="button"
+                class="btn-secondary"
+                id="closeDetailsButton"
+            >
+                Close
+            </button>
+
+            <button
+                type="button"
+                class="btn-danger"
+                id="detailsRejectButton"
+            >
+                Reject
+            </button>
+
+            <button
+                type="button"
+                class="btn-primary"
+                id="detailsApproveButton"
+            >
+                Approve
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ======================================
+     APPLICATION REVIEW CONFIRMATION MODAL
+====================================== -->
+
+<div class="modal" id="reviewConfirmModal" hidden>
+
+    <div class="modal-content confirmation-modal">
+
+        <div class="confirmation-icon" id="confirmationIcon">
+            !
+        </div>
+
+        <h2 id="confirmationTitle">
+            Confirm Seller Review
+        </h2>
+
+        <p id="confirmationMessage">
+            Are you sure you want to continue?
+        </p>
+
+
+        <div class="modal-actions">
+
+            <button
+                type="button"
+                class="btn-secondary"
+                id="cancelReviewButton"
+            >
+                Cancel
+            </button>
+
+            <button
+                type="button"
+                class="btn-primary"
+                id="confirmReviewButton"
+            >
+                Confirm
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+
+{% block extra_js %}
+
+<script src="{% static 'js/api.js' %}" defer></script>
+
+<script src="{% static 'js/admin/seller_application_management.js' %}" defer></script>
+
+{% endblock %}

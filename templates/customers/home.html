@@ -1,0 +1,350 @@
+
+{% extends "base/public_base.html" %}
+{% load static %}
+
+
+{% block title %}
+Farm To Home - Fresh Vegetables
+{% endblock %}
+
+
+{% block css %}
+
+<link rel="stylesheet" href="{% static 'css/home.css' %}">
+
+{% endblock %}
+
+
+{% block content %}
+
+<main id="top" class="flex-1">
+
+
+    <!-- ================= HERO BANNER ================= -->
+
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-12">
+
+        <div class="bg-white rounded-xl border border-light-outline-variant/60 shadow-sm overflow-hidden grid grid-cols-1 lg:grid-cols-2 items-center">
+
+            <div class="p-6 sm:p-10 lg:p-12 flex flex-col gap-6">
+
+                <span class="inline-flex items-center gap-2 self-start px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container">
+                    <span class="material-symbols-outlined">verified</span>
+                    Local Multi-Seller Marketplace
+                </span>
+
+                <h1 class="font-headline text-display-lg-mobile md:text-display-lg text-light-on-surface">
+                    Fresh Vegetables, Straight to Your Home
+                </h1>
+
+                <p class="text-body-lg text-light-on-surface-variant max-w-prose">
+                    Discover fresh vegetables from trusted local sellers.
+                    Compare harvests, pick your quantities, and check out
+                    in one simple order.
+                </p>
+
+                <div class="flex flex-wrap items-center gap-4">
+
+                    <a href="#popular-vegetables"
+                       class="px-7 py-3 rounded-full bg-light-primary text-white">
+                        Shop Now
+                    </a>
+
+                    <a href="#categories"
+                       class="px-7 py-3 rounded-full border border-light-outline-variant text-light-primary">
+                        Explore Categories
+                    </a>
+
+                </div>
+
+            </div>
+
+            <div class="h-64 sm:h-80 lg:h-full min-h-80">
+
+
+
+
+
+
+
+                
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= SHOP BY CATEGORIES ================= -->
+
+    <section id="categories" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+
+        <div class="mb-8">
+
+            <h2 class="font-headline text-headline-lg text-light-on-surface">
+                Shop by Categories
+            </h2>
+
+            <p class="text-body-md text-light-on-surface-variant">
+                Browse fresh produce harvested by growers near your PIN code.
+            </p>
+
+        </div>
+
+        <!-- Categories loaded from Django API -->
+
+        <div
+            id="category-list"
+            class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4"
+            aria-live="polite"
+        >
+
+            <p class="col-span-full text-center text-light-on-surface-variant">
+                Loading categories...
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= POPULAR VEGETABLES ================= -->
+
+    <section id="popular-vegetables" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+
+        <div class="mb-8">
+
+            <h2 class="font-headline text-headline-lg text-light-on-surface">
+                Popular Vegetables
+            </h2>
+
+            <p class="text-body-md text-light-on-surface-variant">
+                Available from local sellers serving your area.
+                Prices vary by seller.
+            </p>
+
+        </div>
+
+
+        <!-- Dynamic Product List -->
+
+        <div
+            id="product-list"
+            class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5"
+            aria-live="polite"
+        >
+
+            <p class="col-span-full text-center text-light-on-surface-variant py-8">
+                Loading products...
+            </p>
+
+        </div>
+
+
+        <!-- Empty Product Message -->
+
+        <p
+            id="product-empty-message"
+            class="hidden text-center text-light-on-surface-variant py-8"
+            role="status"
+        >
+            No products found. Try another search.
+        </p>
+
+    </section>
+
+
+    <!-- ================= FEATURED SELLERS ================= -->
+
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+
+        <div class="mb-8">
+
+            <h2 class="font-headline text-headline-lg text-light-on-surface">
+                Featured Sellers
+            </h2>
+
+            <p class="text-body-md text-light-on-surface-variant">
+                Independent neighborhood farms and vegetable stores delivering to your PIN code.
+            </p>
+
+        </div>
+
+        <!-- Dynamic Seller List -->
+
+        <div
+            id="seller-list"
+            class="grid grid-cols-1 md:grid-cols-3 gap-6"
+            aria-live="polite"
+        >
+
+            <p class="text-light-on-surface-variant">
+                Loading sellers...
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= SPECIAL OFFERS ================= -->
+
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+        <div class="bg-light-primary text-white rounded-xl overflow-hidden grid grid-cols-1 md:grid-cols-2 items-center">
+
+            <div class="p-6 sm:p-10 flex flex-col gap-4">
+
+                <span class="inline-flex self-start px-3 py-1 rounded-full bg-white text-light-primary text-label-md">
+                    Weekend Farm Bundle
+                </span>
+
+                <h2 class="font-headline text-headline-lg">
+                    Save up to 15% on Seasonal Harvest Boxes
+                </h2>
+
+                <p>
+                    Curated weekly vegetable baskets offered directly by
+                    participating local sellers in your PIN code.
+                </p>
+
+                <a href="#popular-vegetables"
+                   class="inline-flex self-start px-6 py-3 rounded-full bg-white text-light-primary">
+                    View Harvest Offers
+                </a>
+
+            </div>
+
+            <div class="h-56 md:h-72">
+
+                <img
+                    src="https://lh3.googleusercontent.com/aida/ALJJyrBbPmtHBaYPlcRnd_0zND3Te9LFWHgf5O7okV8Z6bW4FvAuFFg_PK9hFh9tiBREwDBG3jgz8P0GQEY22OndvDGs5OdBIu6jQPBB0fZkvxjxL-7F2VGTjS9rpAgc_Nwy2KKD0xjLUmj_bNruJV2v8vuvVolAuE8EEGukC1Clb2eaMcBAP1NEI5dASB73sO9Otp1ctYdyLgkiqxuw3SQgA5JMhPZ_ZHzBhGBinjTSPTIednavaOuASy1Ban4O"
+                    alt="Seasonal farm vegetable basket"
+                    class="w-full h-full object-cover"
+                >
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= WHY CHOOSE FARM TO HOME ================= -->
+
+    <section id="about" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+
+        <h2 class="font-headline text-headline-lg text-light-on-surface mb-8">
+            Why Choose Farm To Home
+        </h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+            <article class="benefit-card">
+
+                <span class="material-symbols-outlined">storefront</span>
+
+                <h3>Multiple Local Sellers</h3>
+
+                <p>
+                    Discover independent neighborhood farms and produce sellers
+                    serving your exact PIN code.
+                </p>
+
+            </article>
+
+
+            <article class="benefit-card">
+
+                <span class="material-symbols-outlined">eco</span>
+
+                <h3>Fresh Farm Produce</h3>
+
+                <p>
+                    Find fresh vegetables and seasonal produce from local growers.
+                </p>
+
+            </article>
+
+
+            <article class="benefit-card">
+
+                <span class="material-symbols-outlined">payments</span>
+
+                <h3>Transparent Pricing</h3>
+
+                <p>
+                    Compare prices from multiple sellers before choosing your products.
+                </p>
+
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= CUSTOMER TESTIMONIALS ================= -->
+
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 pb-16">
+
+        <h2 class="font-headline text-headline-lg text-light-on-surface mb-8">
+            What Neighbors Say
+        </h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+            <article class="testimonial-card">
+
+                <p>
+                    "The vegetables are fresh and the local sellers are very helpful."
+                </p>
+
+                <h3>Ananya Sharma</h3>
+
+                <span>Koramangala · 560034</span>
+
+            </article>
+
+
+            <article class="testimonial-card">
+
+                <p>
+                    "I appreciate being able to compare sellers and their prices."
+                </p>
+
+                <h3>Rohan Deshmukh</h3>
+
+                <span>Indiranagar · 560038</span>
+
+            </article>
+
+
+            <article class="testimonial-card">
+
+                <p>
+                    "Simple, honest pricing with no surprises. I order my weekly staples here."
+                </p>
+
+                <h3>Meera Nair</h3>
+
+                <span>HSR Layout · 560102</span>
+
+            </article>
+
+        </div>
+
+    </section>
+
+
+</main>
+
+{% endblock %}
+
+
+{% block javascript %}
+
+<script src="{% static 'js/home.js' %}" defer></script>
+
+{% endblock %}

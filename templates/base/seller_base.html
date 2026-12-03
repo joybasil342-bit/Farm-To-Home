@@ -1,0 +1,40 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>
+        {% block title %}Seller Dashboard | Farm To Home{% endblock %}
+    </title>
+
+    {% block css %}{% endblock %}
+
+</head>
+
+<body>
+
+    {% include "includes/seller/sidebar.html" %}
+
+    <div class="seller-main">
+
+        {% include "includes/seller/header.html" %}
+
+        <main>
+            {% block content %}{% endblock %}
+        </main>
+
+        {% include "includes/seller/footer.html" %}
+
+    </div>
+
+    {% block javascript %}{% endblock %}
+
+</body>
+
+</html>

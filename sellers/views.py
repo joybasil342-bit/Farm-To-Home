@@ -9,7 +9,9 @@ from rest_framework.exceptions import NotFound
 
 from accounts.permissions import IsSeller
 from .models import SellerProfile
-from .serializers import SellerProfileSerializer
+from .serializers import SellerProfileSerializer, PublicSellerSerializer
+
+from rest_framework.permissions import AllowAny
 
 
 class SellerOnboardingView(APIView):
@@ -135,3 +137,24 @@ class SellerProfileView(APIView):
 
 
 
+
+
+
+
+class PublicSellerListView(APIView):
+
+    permission_classes = [AllowAny]
+
+    def get(self, request):
+
+        sellers = SellerProfile.objects.filter(
+            verification_status="APPROVED",
+            is_active=True
+        ).order_by("store_name")
+
+        serializer = PublicSellerSerializer(sellers, many=True)
+
+        return Response(
+            serializer.data,
+            status=status.HTTP_200_OK
+        )

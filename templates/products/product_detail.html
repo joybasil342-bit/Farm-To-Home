@@ -1,0 +1,195 @@
+
+{% extends "base/public_base.html" %}
+{% load static %}
+
+{% block title %}
+Product Details | Farm To Home
+{% endblock %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'css/product_detail.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<main class="container">
+
+    <!-- BREADCRUMB -->
+    <div class="breadcrumb">
+
+        <a href="{% url 'pages:home' %}">Home</a>
+
+        <span>/</span>
+
+        <span id="category-name">Category</span>
+
+        <span>/</span>
+
+        <span id="breadcrumb-product">Product</span>
+
+    </div>
+
+    <!-- LOADING / ERROR MESSAGE -->
+    <div id="message" class="message">
+        Loading product details...
+    </div>
+
+    <!-- PRODUCT DETAILS -->
+    <section id="product-content" class="product-layout hidden">
+
+        <!-- PRODUCT IMAGE GALLERY -->
+        <div class="product-image-section">
+
+            <div class="product-image-box">
+
+                <img
+                    id="product-image"
+                    src=""
+                    alt="Product image"
+                    class="product-image hidden"
+                >
+
+                <p id="image-placeholder">
+                    Product image not available
+                </p>
+
+            </div>
+
+            <div
+                id="product-image-list"
+                class="product-image-list"
+            >
+                <!-- Additional images will be displayed here by JavaScript -->
+            </div>
+
+        </div>
+
+        <!-- PRODUCT INFORMATION -->
+        <div class="product-info">
+
+            <p id="product-category" class="category"></p>
+
+            <h1 id="product-name"></h1>
+
+            <p id="product-description" class="description"></p>
+
+            <div class="availability">
+
+                <span id="availability-status"></span>
+
+                <span id="seller-count"></span>
+
+            </div>
+
+            <!-- SELLER COMPARISON -->
+            <section class="seller-section">
+
+                <h2>Available Sellers</h2>
+
+                <p class="section-description">
+                    Compare prices and choose your preferred seller.
+                </p>
+
+                <div id="seller-list">
+                    <!-- Seller listings will be displayed here -->
+                </div>
+
+                <p id="no-sellers" class="empty-message hidden">
+                    No sellers are currently available for this product.
+                </p>
+
+            </section>
+
+            <!-- SELECTED SELLER -->
+            <section id="purchase-section" class="purchase-section hidden">
+
+                <h2>Purchase Details</h2>
+
+                <div class="purchase-row">
+
+                    <span>Selected seller</span>
+
+                    <strong id="selected-seller"></strong>
+
+                </div>
+
+                <div class="purchase-row">
+
+                    <span>Price per unit</span>
+
+                    <strong id="selected-price"></strong>
+
+                </div>
+
+                <div class="purchase-row">
+
+                    <span>Available quantity</span>
+
+                    <strong id="available-stock"></strong>
+
+                </div>
+
+                <div class="quantity-section">
+
+                    <label for="quantity">
+                        Select quantity
+                    </label>
+
+                    <input
+                        type="number"
+                        id="quantity"
+                        min="0.001"
+                        step="0.001"
+                        value="0.001"
+                    >
+
+                    <p id="minimum-quantity"></p>
+
+                </div>
+
+                <div class="total-section">
+
+                    <span>Estimated total</span>
+
+                    <strong id="total-price">₹0.00</strong>
+
+                </div>
+
+                <button class="cart-button" disabled>
+                    Add to Cart
+                </button>
+
+                <p class="cart-note">
+                    Cart functionality will be available after implementing the Cart API.
+                </p>
+
+            </section>
+
+        </div>
+
+    </section>
+
+    <!-- PRODUCT DESCRIPTION -->
+    <section id="description-section" class="description-section hidden">
+
+        <h2>Product Description</h2>
+
+        <p id="full-description"></p>
+
+    </section>
+
+</main>
+
+{% endblock %}
+
+{% block javascript %}
+
+<script>
+    window.PRODUCT_DETAIL_CONFIG = {
+        productId: "{{ product_id|escapejs }}"
+    };
+</script>
+
+<script src="{% static 'js/product_detail.js' %}" defer></script>
+
+{% endblock %}

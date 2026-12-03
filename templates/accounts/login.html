@@ -1,0 +1,99 @@
+
+
+{% load static %}
+
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'css/accounts/login.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<main class="auth-container">
+
+    <section class="auth-card">
+
+        <div class="login-icon">🌱</div>
+
+        <h1>Welcome Back</h1>
+
+        <p class="auth-description">
+            Login to your Farm To Home account.
+        </p>
+
+        <form id="login-form">
+
+            <div class="form-group">
+
+                <label for="email">Email Address</label>
+
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="Enter your email"
+                    autocomplete="email"
+                    required
+                >
+
+            </div>
+
+            <div class="form-group">
+
+                <div class="password-label">
+
+                    <label for="password">Password</label>
+
+                    <a href="{% url 'pages:forgot_password' %}">
+                        Forgot Password?
+                    </a>
+
+                </div>
+
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Enter your password"
+                    autocomplete="current-password"
+                    required
+                >
+
+            </div>
+
+            <p
+                id="login-message"
+                class="form-message"
+                role="status"
+                aria-live="polite"
+            ></p>
+
+            <button type="submit" id="login-button">
+                Login
+            </button>
+
+        </form>
+
+        <p class="auth-footer">
+            Don't have an account?
+            <a href="{% url 'pages:customer_register' %}">
+                Register
+            </a>
+        </p>
+
+        <p class="seller-register">
+            Want to sell your products?
+            <a href="{% url 'pages:seller_register' %}">
+                Become a Seller
+            </a>
+        </p>
+
+    </section>
+
+</main>
+
+{% endblock %}
+
+{% block javascript %}
+<script src="{% static 'js/accounts/login.js' %}" defer></script>
+{% endblock %}

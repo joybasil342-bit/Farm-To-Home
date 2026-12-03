@@ -1,0 +1,97 @@
+
+<aside class="admin-sidebar">
+
+    <div class="sidebar-brand">
+        <div class="brand-logo">F</div>
+        <div>
+            <strong>Farm To Home</strong>
+            <small>ADMIN PORTAL</small>
+        </div>
+    </div>
+
+    <nav class="sidebar-nav">
+
+        <p class="nav-heading">OVERVIEW</p>
+        <a href="{% url 'pages:admin_dashboard' %}"
+           class="nav-link {% if request.resolver_match.url_name == 'admin_dashboard' %}active{% endif %}">
+            Dashboard
+        </a>
+
+        <p class="nav-heading">USER MANAGEMENT</p>
+
+
+    <a href="{% url 'pages:customer_list' %}"
+        class="nav-link {% if request.resolver_match.url_name == 'customer_list' %}active{% endif %}">
+
+        <i class="fas fa-users"></i>
+        <span>Customer List</span>
+
+    </a>
+
+
+
+    <a href="{% url 'pages:seller_list' %}"
+            class="nav-link {% if request.resolver_match.url_name == 'seller_list' %}active{% endif %}">
+            Seller List
+    </a>
+
+
+    <a href="{% url 'pages:seller_application_management' %}"
+         class="nav-link {% if request.resolver_match.url_name == 'seller_application_management' %}active{% endif %}">
+            Seller Applications
+    </a>
+
+        <p class="nav-heading">CATALOGUE MANAGEMENT</p>
+
+    <a href="{% url 'pages:category_management' %}"
+        class="nav-link {% if request.resolver_match.url_name == 'category_management' %}active{% endif %}">
+         Category Management
+    </a>
+
+
+        <a href="{% url 'pages:product_management' %}"
+             class="nav-link {% if request.resolver_match.url_name == 'product_management' %}active{% endif %}">
+             Product Management
+        </a>
+
+
+
+        <a href="{% url 'pages:seller_product_requests' %}"
+             class="nav-link {% if request.resolver_match.url_name == 'seller_product_requests' %}active{% endif %}">
+                Seller Product Requests
+        </a>
+
+
+<a href="{% url 'pages:admin_seller_listings' %}"
+   class="nav-link {% if request.resolver_match.url_name == 'admin_seller_listings' %}active{% endif %}">
+    Seller Product Listings
+</a>
+
+
+
+
+        <p class="nav-heading">ORDER MANAGEMENT</p>
+        <a href="#" class="nav-link">All Orders</a>
+
+        <p class="nav-heading">FINANCIAL MANAGEMENT</p>
+        <a href="#" class="nav-link">Financial Dashboard</a>
+        <a href="#" class="nav-link">Payments</a>
+        <a href="#" class="nav-link">Commission</a>
+        <a href="#" class="nav-link">Seller Payouts</a>
+
+        <p class="nav-heading">CUSTOMER SERVICE</p>
+        <a href="#" class="nav-link">Refunds</a>
+        <a href="#" class="nav-link">Complaints</a>
+        <a href="#" class="nav-link">Reviews & Ratings</a>
+
+        <p class="nav-heading">MARKETING & COMMS</p>
+        <a href="#" class="nav-link">Promotions & Coupons</a>
+        <a href="#" class="nav-link">Notifications</a>
+
+        <p class="nav-heading">PLATFORM MANAGEMENT</p>
+        <a href="#" class="nav-link">Service Areas</a>
+        <a href="#" class="nav-link">Platform Settings</a>
+
+    </nav>
+
+</aside>

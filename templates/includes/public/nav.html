@@ -1,0 +1,201 @@
+
+<!-- ================= NAVIGATION BAR ================= -->
+
+<header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant/60">
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-gutter-md">
+
+        <!-- Logo -->
+
+        <a href="{% url 'pages:home' %}" class="flex items-center gap-gutter-sm shrink-0">
+
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-primary-container text-white">
+
+                <span class="material-symbols-outlined">eco</span>
+
+            </span>
+
+            <span class="font-headline text-title-lg text-light-on-surface">
+                Farm To Home
+            </span>
+
+        </a>
+
+
+        <!-- Navigation Links -->
+
+        <nav class="hidden md:flex items-center gap-gutter-lg">
+
+            <a href="{% url 'pages:home' %}" class="font-semibold text-light-primary">
+                Home
+            </a>
+
+            <a href="{% url 'pages:home' %}#categories" class="text-light-on-surface-variant hover:text-light-primary">
+                Categories
+            </a>
+
+            <a href="{% url 'pages:home' %}#about" class="text-light-on-surface-variant hover:text-light-primary">
+                About Us
+            </a>
+
+        </nav>
+
+
+        <!-- Search -->
+
+        <form
+            action="#"
+            method="get"
+            role="search"
+            class="hidden sm:flex items-center flex-1 max-w-sm bg-light-surface-container-low border border-light-outline-variant rounded-full px-4 py-2"
+        >
+
+            <input
+                type="search"
+                name="q"
+                placeholder="Search vegetables..."
+                aria-label="Search vegetables"
+                class="w-full bg-transparent border-0 p-0 text-body-md focus:ring-0"
+            >
+
+            <button type="submit" aria-label="Search">
+
+                <span class="material-symbols-outlined text-light-primary">
+                    search
+                </span>
+
+            </button>
+
+        </form>
+
+
+        <!-- Account and Cart -->
+
+        <div class="flex items-center gap-gutter-sm">
+
+            <!-- Wishlist -->
+
+            <a href="#" aria-label="Wishlist" class="header-icon">
+
+                <span class="material-symbols-outlined">
+                    favorite
+                </span>
+
+            </a>
+
+
+            <!-- Shopping Cart -->
+
+            <a href="#" aria-label="Shopping cart" class="header-icon">
+
+                <span class="material-symbols-outlined">
+                    shopping_cart
+                </span>
+
+            </a>
+
+
+            <!-- Login -->
+
+           <!-- Login -->
+<a
+    href="{% url 'pages:login' %}"
+    class="inline-flex items-center px-4 py-2 rounded-full bg-light-primary text-white hover:bg-light-primary-container transition-colors"
+>
+    Login
+</a>
+
+<!-- Customer Registration -->
+<a
+    href="{% url 'pages:customer_register' %}"
+    class="inline-flex items-center px-4 py-2 rounded-full bg-light-primary text-white hover:bg-light-primary-container transition-colors"
+>
+    Register
+</a>
+
+<!-- Seller Registration -->
+<a
+    href="{% url 'pages:seller_register' %}"
+    class="inline-flex items-center px-4 py-2 rounded-full bg-light-primary text-white hover:bg-light-primary-container transition-colors"
+>
+    Become a Seller
+</a>
+
+        </div>
+
+    </div>
+
+</header>
+
+
+<!-- ================= DELIVERY PIN CODE ================= -->
+
+<section class="bg-light-surface-container-low border-b border-light-outline-variant/60">
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+
+        <!-- Delivery Location -->
+
+        <div class="flex items-center gap-3">
+
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-secondary-container text-light-on-secondary-container">
+
+                <span class="material-symbols-outlined">
+                    location_on
+                </span>
+
+            </span>
+
+            <div>
+
+                <div class="flex flex-wrap items-center gap-2">
+
+                    <span class="font-semibold text-light-on-surface">
+                        Deliver to
+                    </span>
+
+                    <span class="px-3 py-1 rounded-full bg-white border border-light-outline-variant text-light-primary">
+                        560034 · Koramangala
+                    </span>
+
+                </div>
+
+                <p class="text-body-sm text-light-on-surface-variant">
+                    Enter your PIN code to discover vegetables available in your area.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- Delivery PIN Code Form -->
+
+        <form
+            action="#"
+            method="get"
+            class="flex flex-col sm:flex-row gap-2"
+        >
+
+            <input
+                type="text"
+                name="pincode"
+                inputmode="numeric"
+                maxlength="6"
+                placeholder="Enter your 6-digit PIN code"
+                aria-label="Enter PIN code"
+                class="px-4 py-2 rounded-full bg-white border border-light-outline-variant"
+            >
+
+            <button
+                type="submit"
+                class="px-6 py-2 rounded-full bg-light-primary text-white hover:bg-light-primary-container transition-colors"
+            >
+                Check
+            </button>
+
+        </form>
+
+    </div>
+
+</section>

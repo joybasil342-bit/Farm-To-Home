@@ -1,0 +1,406 @@
+
+{% extends "base/admin_base.html" %}
+{% load static %}
+
+{% block title %}Admin Dashboard | Farm To Home{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/admin/dashboard.css' %}">
+{% endblock %}
+
+
+{% block content %}
+
+<!-- =====================================
+     DASHBOARD HEADER
+===================================== -->
+
+<header class="top-header">
+
+    <div class="page-heading">
+        <h1>Dashboard Overview</h1>
+        <p>Welcome back, Admin.</p>
+    </div>
+
+    <div class="header-actions">
+
+        <input
+            type="search"
+            placeholder="Search orders, sellers, customers..."
+        >
+
+        <button class="notification-button" type="button">
+            ♧ <span>12</span>
+        </button>
+
+        <div class="admin-profile">
+            <div class="profile-avatar">A</div>
+
+            <div>
+                <strong>Super Admin</strong>
+                <small>Operations</small>
+            </div>
+        </div>
+
+    </div>
+
+</header>
+
+
+<!-- =====================================
+     DATE FILTERS
+===================================== -->
+
+<section class="date-filter">
+
+    <div class="filter-buttons">
+        <button type="button">Today</button>
+        <button type="button">Last 7 Days</button>
+        <button type="button" class="selected">This Month</button>
+        <button type="button">Last Month</button>
+        <button type="button">Custom Date Range</button>
+    </div>
+
+    <p>Showing: November 1 – November 23, 2026</p>
+
+</section>
+
+
+<!-- =====================================
+     DASHBOARD SUMMARY CARDS
+===================================== -->
+
+<section class="stats-grid">
+
+    <div class="stat-card">
+        <div class="stat-top">
+            <p>Total Customers</p>
+            <span class="stat-icon">♙</span>
+        </div>
+
+        <h2>2,450</h2>
+        <p class="stat-note positive">+6.4% vs previous period</p>
+    </div>
+
+
+    <div class="stat-card">
+        <div class="stat-top">
+            <p>Total Sellers</p>
+            <span class="stat-icon">▣</span>
+        </div>
+
+        <h2>185</h2>
+        <p class="stat-note">172 Approved · 5 Pending</p>
+    </div>
+
+
+    <div class="stat-card">
+        <div class="stat-top">
+            <p>Active Products</p>
+            <span class="stat-icon">▤</span>
+        </div>
+
+        <h2>320</h2>
+        <p class="stat-note">320 Catalogue · 1,140 Seller Listings</p>
+    </div>
+
+
+    <div class="stat-card">
+        <div class="stat-top">
+            <p>Total Orders</p>
+            <span class="stat-icon">▣</span>
+        </div>
+
+        <h2>1,850</h2>
+        <p class="stat-note">2,410 Seller Orders</p>
+    </div>
+
+
+    <div class="stat-card">
+        <div class="stat-top">
+            <p>Gross Sales</p>
+            <span class="stat-icon">₹</span>
+        </div>
+
+        <h2>₹8,50,000</h2>
+        <p class="stat-note">
+            Eligible Seller Order sales pre-commission
+        </p>
+    </div>
+
+
+    <div class="stat-card">
+        <div class="stat-top">
+            <p>Commission Revenue</p>
+            <span class="stat-icon green-icon">↗</span>
+        </div>
+
+        <h2 class="green-text">₹85,000</h2>
+        <p class="stat-note">10% average platform commission</p>
+    </div>
+
+
+    <div class="stat-card">
+        <div class="stat-top">
+            <p>Processing Payouts</p>
+            <span class="stat-icon red-icon">▣</span>
+        </div>
+
+        <h2>₹25,000</h2>
+        <p class="stat-note">
+            Seller transfers awaiting confirmation
+        </p>
+    </div>
+
+
+    <div class="stat-card">
+        <div class="stat-top">
+            <p>Pending Actions</p>
+            <span class="stat-icon warning-icon">!</span>
+        </div>
+
+        <h2 class="red-text">18</h2>
+        <p class="stat-note positive">Review 18 pending items</p>
+    </div>
+
+</section>
+
+
+<!-- =====================================
+     SALES CHART AND ORDER STATUS
+===================================== -->
+
+<section class="dashboard-middle">
+
+    <!-- SALES OVERVIEW -->
+
+    <div class="panel sales-panel">
+
+        <h2>Marketplace Sales Overview</h2>
+
+        <p class="panel-description">
+            Gross sales, platform commission and customer order volume.
+        </p>
+
+        <div class="chart-legend">
+            <span>
+                <i class="legend-dot sales-dot"></i>
+                Gross Sales
+            </span>
+
+            <span>
+                <i class="legend-dot commission-dot"></i>
+                Commission Revenue
+            </span>
+        </div>
+
+
+        <div class="simple-chart">
+
+            <div class="chart-column">
+                <div class="bar-group">
+                    <div class="bar sales-bar" style="height: 75%;"></div>
+                    <div class="bar commission-bar" style="height: 32%;"></div>
+                </div>
+                <span>Week 1</span>
+            </div>
+
+
+            <div class="chart-column">
+                <div class="bar-group">
+                    <div class="bar sales-bar" style="height: 85%;"></div>
+                    <div class="bar commission-bar" style="height: 38%;"></div>
+                </div>
+                <span>Week 2</span>
+            </div>
+
+
+            <div class="chart-column">
+                <div class="bar-group">
+                    <div class="bar sales-bar" style="height: 100%;"></div>
+                    <div class="bar commission-bar" style="height: 48%;"></div>
+                </div>
+                <span>Week 3</span>
+            </div>
+
+
+            <div class="chart-column">
+                <div class="bar-group">
+                    <div class="bar sales-bar" style="height: 88%;"></div>
+                    <div class="bar commission-bar" style="height: 40%;"></div>
+                </div>
+                <span>Week 4</span>
+            </div>
+
+        </div>
+
+        <p class="chart-note">
+            Note: These are sample dashboard figures. Actual sales data
+            will be loaded from the backend API later.
+        </p>
+
+    </div>
+
+
+    <!-- ORDER STATUS -->
+
+    <div class="panel order-panel">
+
+        <h2>Order Status Overview</h2>
+
+        <p class="panel-description">
+            Overview of customer and seller orders.
+        </p>
+
+        <div class="order-total">
+            <h2>2,410</h2>
+            <p>Seller Orders</p>
+        </div>
+
+        <div class="status-list">
+
+            <div class="status-item">
+                <span>New Orders (Parent)</span>
+                <strong>94</strong>
+            </div>
+
+            <div class="status-item">
+                <span>Accepted Seller Orders</span>
+                <strong>182</strong>
+            </div>
+
+            <div class="status-item">
+                <span>Processing Seller Orders</span>
+                <strong>214</strong>
+            </div>
+
+            <div class="status-item delivered">
+                <span>Delivered Seller Orders</span>
+                <strong>1,842</strong>
+            </div>
+
+            <div class="status-item cancelled">
+                <span>Cancelled Seller Orders</span>
+                <strong>78</strong>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================
+     PENDING ACTIONS AND QUICK ACTIONS
+===================================== -->
+
+<section class="dashboard-bottom">
+
+    <!-- PENDING ACTIONS -->
+
+    <div class="panel pending-panel">
+
+        <div class="panel-heading">
+
+            <div>
+                <h2>Pending Admin Actions</h2>
+
+                <p class="panel-description">
+                    Items requiring administrator review.
+                </p>
+            </div>
+
+            <span class="pending-total">18 Total</span>
+
+        </div>
+
+
+        <div class="pending-grid">
+
+            <div class="pending-card">
+                <div>
+                    <strong>Seller Applications</strong>
+                    <p>5 waiting for approval</p>
+                </div>
+
+                <a href="#">Review</a>
+            </div>
+
+
+            <div class="pending-card">
+                <div>
+                    <strong>Product Requests</strong>
+                    <p>3 missing catalogue items</p>
+                </div>
+
+                <a href="#">Review</a>
+            </div>
+
+
+            <div class="pending-card">
+                <div>
+                    <strong>Listing Approvals</strong>
+                    <p>4 listings awaiting moderation</p>
+                </div>
+
+                <a href="{% url 'pages:admin_seller_listings' %}">
+                    Review
+                </a>
+            </div>
+
+
+            <div class="pending-card">
+                <div>
+                    <strong>Refund Requests</strong>
+                    <p>2 awaiting review</p>
+                </div>
+
+                <a href="#">Review</a>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- QUICK ACTIONS -->
+
+    <div class="panel quick-panel">
+
+        <h2>Quick Actions</h2>
+
+        <p class="panel-description">
+            Common marketplace administration shortcuts.
+        </p>
+
+        <a href="#" class="quick-link">
+            ＋ Add Catalogue Product <span>›</span>
+        </a>
+
+        <a href="#" class="quick-link">
+            ♧ Review Seller Applications <span>›</span>
+        </a>
+
+        <a href="#" class="quick-link">
+            ▤ View All Orders <span>›</span>
+        </a>
+
+        <a href="#" class="quick-link">
+            ₹ Manage Refunds <span>›</span>
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================
+     FOOTER
+===================================== -->
+
+<footer class="dashboard-footer">
+    Farm To Home Admin Portal
+</footer>
+
+{% endblock %}
